@@ -1,0 +1,149 @@
+RELATÓRIO DE ANÁLISE DA INADIMPLÊNCIA BRASILEIRA
+===========================================================================
+
+1. INFORMAÇÕES GERAIS
+---------------------------------------------------------------------------
+Total de registros: 270
+Quantidade de estados: 27
+Quantidade de anos: 10
+Período analisado: 2016 a 2025
+Linhas inválidas removidas: 14
+Linhas duplicadas: 0
+Duplicidades de estado e ano: 0
+Células vazias: 81
+
+2. ESTATÍSTICAS DA INADIMPLÊNCIA
+---------------------------------------------------------------------------
+Média: 3.55%
+Mediana: 3.50%
+Menor taxa: 1.50%
+Maior taxa: 6.89%
+Desvio padrão: 1.02
+
+3. RANKING DOS ESTADOS - 2025
+---------------------------------------------------------------------------
+ Posição Unidade da Federação  Inadimplência (%)  Brasil (%)  Diferença (p.p.)
+       1            Tocantins               6.89         4.0              2.89
+       2             Maranhão               6.64         4.0              2.64
+       3   Mato Grosso do Sul               5.66         4.0              1.66
+       4                Goiás               5.59         4.0              1.59
+       5              Roraima                5.4         4.0               1.4
+       6          Mato Grosso               5.27         4.0              1.27
+       7             Rondônia                5.2         4.0               1.2
+       8              Sergipe               5.15         4.0              1.15
+       9                Amapá               5.13         4.0              1.13
+      10  Rio Grande do Norte                5.1         4.0               1.1
+      11                 Pará               5.09         4.0              1.09
+      12           Pernambuco                5.0         4.0               1.0
+      13             Amazonas               4.92         4.0              0.92
+      14              Alagoas               4.91         4.0              0.91
+      15                 Acre                4.9         4.0              0.91
+      16              Paraíba               4.76         4.0              0.76
+      17                Bahia               4.75         4.0              0.75
+      18                Ceará               4.68         4.0              0.68
+      19                Piauí               4.13         4.0              0.13
+      20       Espírito Santo               4.04         4.0              0.04
+      21         Minas Gerais               3.88         4.0             -0.12
+      22       Rio de Janeiro               3.77         4.0             -0.23
+      23               Paraná               3.76         4.0             -0.24
+      24    Rio Grande do Sul               3.67         4.0             -0.33
+      25     Distrito Federal               3.25         4.0             -0.75
+      26            São Paulo               3.23         4.0             -0.77
+      27       Santa Catarina               3.16         4.0             -0.83
+
+4. COMPARAÇÃO COM A TAXA NACIONAL
+---------------------------------------------------------------------------
+Taxa nacional informada na base: 4.00%
+Estados acima da taxa nacional: 20
+Estados abaixo da taxa nacional: 7
+
+5. EVOLUÇÃO ANUAL
+---------------------------------------------------------------------------
+ Ano  Media_Estados  Mediana  Maior_Taxa  Menor_Taxa  Brasil  Variação (p.p.)  Variação (%)
+2016       4.267407     4.21        6.71        2.56    3.68             <NA>          <NA>
+2017       3.935926     3.97         5.6        2.31    3.56        -0.331481     -7.767749
+2018        3.52963     3.56        5.02        2.11    3.13        -0.406296    -10.322763
+2019       3.380741     3.32        4.97        1.97    2.99        -0.148889     -4.218258
+2020       2.673704     2.65        3.83        1.51     2.3        -0.707037    -20.913672
+2021       2.484815     2.56         3.6         1.5    2.22        -0.188889      -7.06469
+2022       3.200741     3.06        4.78        1.76    2.76         0.715926     28.812044
+2023       3.711481     3.66        5.85        1.92    3.38         0.510741     15.956954
+2024       3.590741     3.72        4.58        2.44    3.14        -0.120741     -3.253168
+2025       4.738148     4.91        6.89        3.16     4.0         1.147407     31.954616
+
+6. COMPARAÇÃO COM OS INDICADORES DO BANCO CENTRAL
+---------------------------------------------------------------------------
+Os indicadores do BCB foram filtrados para setembro de cada ano.
+A inadimplência corresponde à média simples das taxas das UFs.
+Quantidade de anos comparados: 10
+
+ Ano  Media_Estados  Comprometimento (%)  Endividamento (%)  Variação Inadimplência (p.p.)  Variação Comprometimento (p.p.)  Variação Endividamento (p.p.)
+2016       4.267407                23.81              38.48                           <NA>                             <NA>                           <NA>
+2017       3.935926                22.78              37.25                      -0.331481                            -1.03                          -1.23
+2018        3.52963                22.16              38.03                      -0.406296                            -0.62                           0.78
+2019       3.380741                23.91              41.21                      -0.148889                             1.75                           3.18
+2020       2.673704                20.03              39.57                      -0.707037                            -3.88                          -1.64
+2021       2.484815                24.51               47.5                      -0.188889                             4.48                           7.93
+2022       3.200741                27.17              49.59                       0.715926                             2.66                           2.09
+2023       3.711481                26.78              48.14                       0.510741                            -0.39                          -1.45
+2024       3.590741                26.49              48.14                      -0.120741                            -0.29                            0.0
+2025       4.738148                27.77              49.11                       1.147407                             1.28                           0.97
+
+Correlação de Pearson:
+                     Media_Estados  Comprometimento (%)  Endividamento (%)
+Media_Estados             1.000000             0.411960          -0.027021
+Comprometimento (%)       0.411960             1.000000           0.859941
+Endividamento (%)        -0.027021             0.859941           1.000000
+
+Correlação de Spearman:
+                     Media_Estados  Comprometimento (%)  Endividamento (%)
+Media_Estados             1.000000             0.248485          -0.072949
+Comprometimento (%)       0.248485             1.000000           0.899700
+Endividamento (%)        -0.072949             0.899700           1.000000
+
+7. ANÁLISE POR REGIÃO
+---------------------------------------------------------------------------
+      Região  Media_Inadimplencia  Mediana  Maior_Taxa  Menor_Taxa  Quantidade_Estados
+    Nordeste             4.151778     4.14        6.64        2.68                   9
+       Norte             3.703286    3.595        6.89        1.92                   7
+     Sudeste                3.126      3.0        5.85        1.99                   4
+Centro-Oeste                3.037     2.84        5.66         1.5                   4
+         Sul             2.648333     2.59        3.76        1.51                   3
+
+8. CORRELAÇÕES ENTRE OS INDICADORES ESTADUAIS
+---------------------------------------------------------------------------
+Pearson:
+                                                         Taxa de Desocupação  Inadimplência (%)  Índice de Gini  Rendimento médio mensal real domiciliar per capita (R$)  População residente
+Taxa de Desocupação                                                 1.000000           0.045930        0.675432                                                -0.450774             0.009870
+Inadimplência (%)                                                   0.045930           1.000000        0.255711                                                -0.423667            -0.174951
+Índice de Gini                                                      0.675432           0.255711        1.000000                                                -0.272555            -0.039676
+Rendimento médio mensal real domiciliar per capita (R$)            -0.450774          -0.423667       -0.272555                                                 1.000000             0.328682
+População residente                                                 0.009870          -0.174951       -0.039676                                                 0.328682             1.000000
+
+Spearman:
+                                                         Taxa de Desocupação  Inadimplência (%)  Índice de Gini  Rendimento médio mensal real domiciliar per capita (R$)  População residente
+Taxa de Desocupação                                                 1.000000           0.074929        0.688680                                                -0.570863            -0.028501
+Inadimplência (%)                                                   0.074929           1.000000        0.263436                                                -0.447791            -0.121306
+Índice de Gini                                                      0.688680           0.263436        1.000000                                                -0.441677            -0.134092
+Rendimento médio mensal real domiciliar per capita (R$)            -0.570863          -0.447791       -0.441677                                                 1.000000             0.235271
+População residente                                                -0.028501          -0.121306       -0.134092                                                 0.235271             1.000000
+
+9. OBSERVAÇÕES METODOLÓGICAS
+---------------------------------------------------------------------------
+As médias estaduais são médias simples e não equivalem necessariamente à taxa nacional ponderada pela população.
+
+Os indicadores do Banco Central são nacionais e foram filtrados para setembro.
+
+A comparação com o BCB considera somente os anos presentes nas duas bases.
+
+A média simples das 27 UFs atribui o mesmo peso a cada estado, independentemente de sua população.
+
+As correlações indicam associações estatísticas e não comprovam relações de causa e efeito.
+
+A comparação com o BCB possui uma observação anual por ano; suas correlações devem ser interpretadas com cautela.
+
+Valores ausentes foram preservados e não foram preenchidos artificialmente.
+
+As correlações utilizam os pares de observações disponíveis para cada variável.
+
+FIM DO RELATÓRIO

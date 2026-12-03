@@ -1,0 +1,110 @@
+======================================================================
+RELATÓRIO DE ANÁLISE — PEIC
+Pesquisa de Endividamento e Inadimplência do Consumidor
+======================================================================
+
+1. INFORMAÇÕES GERAIS
+Arquivo utilizado: Serie_Historica_Peic.xlsx
+Período: 12/2023 a 12/2024
+Quantidade de meses: 13
+
+2. INDICADORES PRINCIPAIS
+
+Famílias endividadas
+Primeiro valor: 77.55%
+Último valor: 76.66%
+Variação: -0.89 p.p.
+Variação relativa: -1.15%
+Média: 77.85%
+Mínimo: 76.66%
+Máximo: 78.84%
+
+Famílias com dívidas em atraso
+Primeiro valor: 28.75%
+Último valor: 29.33%
+Variação: +0.57 p.p.
+Variação relativa: 2.00%
+Média: 28.80%
+Mínimo: 28.13%
+Máximo: 29.39%
+
+Famílias sem condições de pagar
+Primeiro valor: 12.23%
+Último valor: 12.98%
+Variação: +0.75 p.p.
+Variação relativa: 6.13%
+Média: 12.24%
+Mínimo: 11.88%
+Máximo: 12.98%
+
+3. MODALIDADES DE DÍVIDA
+Cartão de crédito: 83.84%
+Carnês: 16.55%
+Crédito pessoal: 11.40%
+Financiamento de casa: 8.81%
+Financiamento de carro: 8.64%
+Crédito consignado: 5.47%
+Cheque especial: 3.55%
+Outras dívidas: 2.44%
+Cheque pré-datado: 0.55%
+Não respondeu: 0.03%
+Não sabe: 0.01%
+
+Modalidade com maior participação no último mês: Cartão de crédito (83.84%).
+
+4. COMPROMETIMENTO E ATRASOS
+
+Tempo médio de pagamento em atraso, entre as famílias com conta/dívidas em atraso (em dias)
+Primeiro valor: 63.85
+Último valor: 65.18
+Média: 64.62
+Mínimo: 63.46
+Máximo: 66.02
+
+Tempo médio de comprometimento com dívida (em meses)
+Primeiro valor: 6.92
+Último valor: 7.36
+Média: 7.15
+Mínimo: 6.92
+Máximo: 7.36
+
+Parcela média da renda comprometida com dívida (% da renda)
+Primeiro valor: 30.30
+Último valor: 29.79
+Média: 29.99
+Mínimo: 29.61
+Máximo: 30.40
+
+5. ANÁLISE DE CORRELAÇÃO
+
+Correlação de Pearson:
+Indicador                                                                                    Familias Endividadas (% do total de famílias)  Familias com dívidas em atraso (% do total de famílias)  Não terão condição de pagar dívidas em atraso (% do total de famílias)  Parcela média da renda comprometida com dívida (% da renda)  Tempo médio de comprometimento com dívida (em meses)  Tempo médio de pagamento em atraso, entre as famílias com conta/dívidas em atraso (em dias)
+Indicador                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+Familias Endividadas (% do total de famílias)                                                                                        1.000                                                   -0.652                                                                  -0.871                                                        0.274                                                -0.505                                                                                       -0.605
+Familias com dívidas em atraso (% do total de famílias)                                                                             -0.652                                                    1.000                                                                   0.877                                                       -0.741                                                 0.833                                                                                        0.839
+Não terão condição de pagar dívidas em atraso (% do total de famílias)                                                              -0.871                                                    0.877                                                                   1.000                                                       -0.454                                                 0.741                                                                                        0.684
+Parcela média da renda comprometida com dívida (% da renda)                                                                          0.274                                                   -0.741                                                                  -0.454                                                        1.000                                                -0.801                                                                                       -0.860
+Tempo médio de comprometimento com dívida (em meses)                                                                                -0.505                                                    0.833                                                                   0.741                                                       -0.801                                                 1.000                                                                                        0.825
+Tempo médio de pagamento em atraso, entre as famílias com conta/dívidas em atraso (em dias)                                         -0.605                                                    0.839                                                                   0.684                                                       -0.860                                                 0.825                                                                                        1.000
+
+Correlação de Spearman:
+Indicador                                                                                    Familias Endividadas (% do total de famílias)  Familias com dívidas em atraso (% do total de famílias)  Não terão condição de pagar dívidas em atraso (% do total de famílias)  Parcela média da renda comprometida com dívida (% da renda)  Tempo médio de comprometimento com dívida (em meses)  Tempo médio de pagamento em atraso, entre as famílias com conta/dívidas em atraso (em dias)
+Indicador                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+Familias Endividadas (% do total de famílias)                                                                                        1.000                                                   -0.593                                                                  -0.747                                                        0.148                                                -0.505                                                                                       -0.423
+Familias com dívidas em atraso (% do total de famílias)                                                                             -0.593                                                    1.000                                                                   0.830                                                       -0.775                                                 0.890                                                                                        0.879
+Não terão condição de pagar dívidas em atraso (% do total de famílias)                                                              -0.747                                                    0.830                                                                   1.000                                                       -0.385                                                 0.692                                                                                        0.659
+Parcela média da renda comprometida com dívida (% da renda)                                                                          0.148                                                   -0.775                                                                  -0.385                                                        1.000                                                -0.791                                                                                       -0.863
+Tempo médio de comprometimento com dívida (em meses)                                                                                -0.505                                                    0.890                                                                   0.692                                                       -0.791                                                 1.000                                                                                        0.890
+Tempo médio de pagamento em atraso, entre as famílias com conta/dívidas em atraso (em dias)                                         -0.423                                                    0.879                                                                   0.659                                                       -0.863                                                 0.890                                                                                        1.000
+
+6. CONSIDERAÇÕES METODOLÓGICAS
+- A PEIC apresenta indicadores de endividamento e inadimplência das famílias.
+- A participação dos tipos de dívida utiliza como referência as famílias endividadas.
+- As modalidades de dívida podem coexistir na mesma família; suas participações não são categorias mutuamente exclusivas.
+- As variações dos indicadores percentuais são expressas em pontos percentuais.
+- Correlação não demonstra causalidade.
+- Os resultados se limitam ao período e à cobertura da série disponibilizada.
+
+======================================================================
+FIM DO RELATÓRIO
+======================================================================
