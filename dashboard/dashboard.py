@@ -1,120 +1,95 @@
-fig.update_layout(
-                    height=510, margin=dict(l=110, r=25, t=65, b=115),
-                    xaxis_tickangle=-35,
-                )
-                exibir_grafico(fig, 510)
-            else:
-                st.info(f"Matriz {titulo_corr} não disponível.")
+# -*- coding: utf-8 -*-
+"""
+DASHBOARD INTERATIVO — INADIMPLÊNCIA BRASILEIRA
 
-    st.caption(
-        "As correlações são associações estatísticas na série mensal fornecida. "
-        "Elas não demonstram causalidade e devem ser interpretadas considerando "
-        "o tamanho e o período da amostra."
-    )
+Execução:
+    python -m streamlit run dashboard/dashboard.py
 
-    # Tabelas e exportação das bases originais.
-    st.markdown('<div class="section-title">Dados e tabelas PEIC</div>', unsafe_allow_html=True)
-    abas_nomes = ["Série mensal", "Indicadores", "Tipos de dívida", "Comprometimento"]
-    abas_obj = st.tabs(abas_nomes)
-    tabelas_exibir = [
-        filtrado,
-        tabelas.get("Indicadores", pd.DataFrame()),
-        tabelas.get("Tipos_Divida", pd.DataFrame()),
-        tabelas.get("Comprometimento", pd.DataFrame()),
-    ]
-    for aba_obj, tabela in zip(abas_obj, tabelas_exibir):
-        with aba_obj:
-            st.dataframe(tabela, use_container_width=True, hide_index=True)
+Arquivos de entrada:
+    dataset/base_inadimplencia.xlsx
+    dataset/indicadores_bcb.xlsx
 
-    saida = BytesIO()
-    with pd.ExcelWriter(saida, engine="openpyxl") as writer:
-        filtrado.to_excel(writer, sheet_name="Dados_Tratados", index=False)
-        for nome, tabela in tabelas.items():
-            tabela.to_excel(writer, sheet_name=nome[:31], index=False)
-    st.download_button(
-        "⬇️ Baixar dados PEIC filtrados (Excel)",
-        data=saida.getvalue(),
-        file_name="dados_PEIC_CNC_filtrados.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        key="download_peic_excel",
-    )
+Funcionalidades:
+    - Inadimplência por estado e região;
+    - Indicadores socioeconômicos;
+    - Evolução histórica;
+    - Comparação entre períodos;
+    - Indicadores nacionais do Banco Central;
+    - Comparação entre indicadores do BCB e média simples das 27 UFs;
+    - Correlações exploratórias;
+    - Exportação dos dados filtrados em CSV.
+
+Observação metodológica:
+    A média das 27 UFs é uma média aritmética simples.
+    Não representa a taxa nacional oficial ponderada pela população
+    ou pelo volume de crédito.
+"""
+
+from pathlib import Path
+from io import BytesIO
+import unicodedata
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
 
 
 # =============================================================================
-# 20. FUNÇÃO PRINCIPAL
+# 1. CONFIGURAÇÕES GERAIS
 # =============================================================================
 
-# =============================================================================
-# FUNÇÃO PRINCIPAL — NAVEGAÇÃO ENTRE OS MÓDULOS
-# =============================================================================
+# Pasta onde está o arquivo dashboard_inadimplencia.py
+PASTA_PROJETO = Path(__file__).resolve().parent
 
-def main():
+# Diretório principal do projeto
+PASTA_RAIZ = PASTA_PROJETO.parent
 
-    configurar_pagina()
+# Localização das bases de dados.
+# O repositório pode conter nomes de pastas com acentos/espaços (ex.: "Análise PEIC")
+# ou sem acentos/com underscores (ex.: "Analise_PEIC"). Em Linux, esses nomes
+# são diferentes; por isso localizamos as pastas normalizando os nomes.
+def _normalizar_nome_caminho(nome: str) -> str:
+    nome = unicodedata.normalize("NFKD", str(nome))
+    nome = "".join(caractere for caractere in nome if not unicodedata.combining(caractere))
+    return "".join(caractere.lower() for caractere in nome if caractere.isalnum())
 
-    pagina = criar_menu_navegacao()
 
-    # =====================================================
-    # 1. ANÁLISE DE INADIMPLÊNCIA
-    # =====================================================
+def _localizar_pasta(pasta_pai: Path, nomes_aceitos: tuple[str, ...]) -> Path:
+    nomes_normalizados = {_normalizar_nome_caminho(nome) for nome in nomes_aceitos}
+    if pasta_pai.exists():
+        for candidata in pasta_pai.iterdir():
+            if candidata.is_dir() and _normalizar_nome_caminho(candidata.name) in nomes_normalizados:
+                return candidata
+    # Retorna o caminho convencional para que a mensagem de erro seja clara.
+    return pasta_pai / nomes_aceitos[0]
 
-    if pagina == "Inadimplência":
 
-        try:
-            base, bcb, bcb_setembro = carregar_dados()
+PASTA_INADIMPLENCIA = _localizar_pasta(
+    PASTA_RAIZ, ("Análise Inadimplência", "Analise_Inadimplencia")
+)
+PASTA_PEIC = _localizar_pasta(
+    PASTA_RAIZ, ("Análise PEIC", "Analise_PEIC")
+)
+PASTA_DATASET = PASTA_INADIMPLENCIA / "dataset"
 
-        except Exception as erro:
-            st.error(
-                "Não foi possível carregar as bases de inadimplência e BCB."
-            )
-            st.exception(erro)
-            st.stop()
+# Arquivos de entrada
+ARQ_BASE = PASTA_DATASET / "base_inadimplencia.xlsx"
+ARQ_BCB = PASTA_DATASET / "indicadores_bcb.xlsx"
+ARQ_PEIC_CANDIDATOS = [
+    PASTA_PEIC / "Resultados_Excel" / "Resultados_PEIC.xlsx",
+    PASTA_PEIC / "Resultados_Excel" / "Resultados PEIC.xlsx",
+    PASTA_DATASET / "Resultados_PEIC.xlsx",
+    PASTA_DATASET / "Resultados PEIC.xlsx",
+]
+ARQ_PEIC = next(
+    (arquivo for arquivo in ARQ_PEIC_CANDIDATOS if arquivo.is_file()),
+    ARQ_PEIC_CANDIDATOS[0],
+)
 
-        dados, ano_inicial, ano_final = criar_filtros(base)
-
-        exibir_cabecalho(dados, ano_inicial, ano_final)
-
-        exibir_indicadores_principais(dados)
-        exibir_evolucao_regional(dados)
-        exibir_analise_socioeconomica(dados)
-        exibir_distribuicao_regional(dados)
-        exibir_correlacao_estadual(dados)
-        exibir_analise_historica(base)
-        exibir_contexto_bcb(bcb)
-        exibir_comparacao_nacional(base, bcb_setembro)
-        exibir_dados_filtrados(dados)
-        exibir_dados_bcb(bcb_setembro)
-
-        exibir_rodape()
-
-    # =====================================================
-    # 2. ANÁLISE PEIC
-    # =====================================================
-
-    elif pagina == "PEIC":
-
-        exibir_titulo_secao(
-            "Endividamento e Inadimplência do Consumidor — PEIC",
-            "Análise das condições de endividamento das famílias brasileiras."
-        )
-
-        exibir_analise_peic()
-
-        exibir_rodape()
-
-    # =====================================================
-    # 3. ANÁLISE SERASA
-    # =====================================================
-
-    elif pagina == "Serasa":
-
-        exibir_analise_serasa()
-
-        exibir_rodape()
-
-# =============================================================================
-# 21. EXECUÇÃO
-# =============================================================================
-
-if __name__ == "__main__":
-    main()
+AZUL = "#17365D"
+AZUL_ESCURO = "#064B52"
+VERDE = "#159A9C"
+LARANJA = "#F15A24"
+CINZA = "#5B6573"
+VERMELHO = "#C0392B"
